@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой сайт</title>
+</head>
+
+<style>
+body {
+    font-family: Arial;
+    max-width: 500px;
+    margin: auto;
+}
+
+li {
+    margin: 10px 0;
+}
+
+a {
+    margin-left: 10px;
+    text-decoration: none;
+}
+</style>
+
+<body>
+
+<h1>TODO</h1>
+<form method="POST">
+    <input type="text" name="task" />
+    <button>Добавить</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        {% if task.done %}
+        <s>{{ task.title }}</s>
+        {% else %} {{ task.title }} {% endif %}
+        <a href="/done/{{ loop.index0 }}">✅</a>
+        <a href="/delete/{{ loop.index0 }}">❌</a>
+    </li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>
